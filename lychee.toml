@@ -33,6 +33,10 @@ exclude = [
   # retry. It answers elsewhere in about 14 seconds, close to lychee's
   # 20-second timeout. Drop this if CI reaches it again.
   '^https://doi\.org/10\.5281/zenodo\.',
+  # The preprint address CWE 5.0 gives for REF-9, which the valid test data
+  # and a concept copy unchanged. Its host's TLS certificate expired in
+  # November 2026. Drop this once the host renews it.
+  '^https://joannacss\.com/',
 ]
 
 # knowledge_bundle is a symlink to .lokf/knowledge (the Obsidian vault entry
