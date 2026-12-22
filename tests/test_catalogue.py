@@ -1,8 +1,8 @@
 """Holds the schema to the whole catalogue, and records what the catalogue shows.
 
-The first group of tests is the proof the schema is for: CWE 5.0, unchanged but for
+The first group of tests is the proof the schema is for: CWE 5.1, unchanged but for
 the conversion, passes the committed JSON Schema and the rules on a whole catalogue,
-and the conversion loses nothing. The second group records facts about CWE 5.0 that
+and the conversion loses nothing. The second group records facts about CWE 5.1 that
 no upstream text states. They are not rules of the schema, so a later edition may
 break them, and each one then asks a person to look.
 """
@@ -25,9 +25,8 @@ COMMITTED = ROOT / "project" / "jsonschema" / "cwe.schema.json"
 XHTML = "{http://www.w3.org/1999/xhtml}"
 SCHEMA_INSTANCE = "{http://www.w3.org/2001/XMLSchema-instance}"
 ENTRY_LISTS = ("Weaknesses", "Groupings", "Views")
-# Two empty elements of CWE 5.0, which the XSD allows.
+# An empty element of CWE 5.1, which the XSD allows.
 EMPTY_AUTHOR = ["REF-1466"]
-EMPTY_NOTE = ["1470"]
 
 
 @cache
@@ -42,12 +41,12 @@ def _entries():
 
 def test_the_catalogue_is_the_pinned_edition():
     assert document()["Name"] == "CWE"
-    assert document()["Version"] == "5.0"
-    assert document()["Date"] == "2026-10-28"
+    assert document()["Version"] == "5.1"
+    assert document()["Date"] == "2026-12-16"
     assert Counter({k: len(document()[k]) for k in ENTRY_LISTS}) == Counter(
-        Weaknesses=984, Groupings=431, Views=62
+        Weaknesses=985, Groupings=431, Views=63
     )
-    assert len(document()["External_References"]) == 1081
+    assert len(document()["External_References"]) == 1083
 
 
 def test_the_catalogue_names_the_xsd_this_schema_renders():
@@ -185,7 +184,7 @@ def test_the_converter_writes_what_it_is_asked_to(tmp_path):
     assert json.loads(output.read_text(encoding="utf-8")) == document()
 
 
-# What CWE 5.0 shows and no upstream text states. Each of these is a fact about one
+# What CWE 5.1 shows and no upstream text states. Each of these is a fact about one
 # edition.
 
 
@@ -208,7 +207,7 @@ def test_groupings_and_views_are_barred_from_mapping(key):
 
 
 def test_the_compound_weaknesses_use_their_natures():
-    """A chain says where it starts and a composite what it requires, in CWE 5.0
+    """A chain says where it starts and a composite what it requires, in CWE 5.1
     three chains and four composites."""
     found = Counter()
     for weakness in document()["Weaknesses"]:
@@ -220,7 +219,7 @@ def test_the_compound_weaknesses_use_their_natures():
         else:
             assert not natures & {"StartsWith", "Requires"}, weakness["ID"]
         found[weakness["Structure"]] += 1
-    assert found == Counter(Simple=977, Composite=4, Chain=3)
+    assert found == Counter(Simple=978, Composite=4, Chain=3)
 
 
 def test_each_link_is_written_in_one_direction_only():
@@ -232,9 +231,9 @@ def test_each_link_is_written_in_one_direction_only():
         for link in weakness.get("Related_Weaknesses", [])
     )
     assert natures == Counter(
-        ChildOf=1324,
-        CanPrecede=148,
-        PeerOf=103,
+        ChildOf=1325,
+        CanPrecede=152,
+        PeerOf=106,
         CanAlsoBe=28,
         Requires=13,
         Overlaps=3,
@@ -244,9 +243,9 @@ def test_each_link_is_written_in_one_direction_only():
 
 def test_a_symmetric_nature_is_not_written_both_ways():
     """The news article of 2026-10-28 calls PeerOf and Overlaps symmetric, but the
-    list mostly writes one direction: 14 of 103 PeerOf links and no Overlaps link
+    list mostly writes one direction: 14 of 106 PeerOf links and no Overlaps link
     has its reverse."""
-    for nature, total, reciprocal in (("PeerOf", 103, 14), ("Overlaps", 3, 0)):
+    for nature, total, reciprocal in (("PeerOf", 106, 14), ("Overlaps", 3, 0)):
         links = {
             (weakness["ID"], link["CWE_ID"], link["View_ID"])
             for weakness in document()["Weaknesses"]
@@ -258,7 +257,7 @@ def test_a_symmetric_nature_is_not_written_both_ways():
 
 
 def test_only_weaknesses_and_groupings_are_members():
-    """No view holds a view, in CWE 5.0."""
+    """No view holds a view, in CWE 5.1."""
     weaknesses = {w["ID"] for w in document()["Weaknesses"]}
     groupings = {g["ID"] for g in document()["Groupings"]}
     kinds = Counter()
@@ -267,7 +266,7 @@ def test_only_weaknesses_and_groupings_are_members():
         for member in holder.get("Has_Member", []):
             kinds["weakness" if member["CWE_ID"] in weaknesses else "other"] += 1
             kinds["grouping"] += member["CWE_ID"] in groupings
-    assert kinds == Counter(weakness=4733, other=430, grouping=430)
+    assert kinds == Counter(weakness=4755, other=430, grouping=430)
 
 
 def test_a_view_of_each_kind_holds_what_its_type_says():
@@ -279,7 +278,7 @@ def test_a_view_of_each_kind_holds_what_its_type_says():
     )
     assert kinds == Counter(
         {
-            ("Graph", True, False): 38,
+            ("Graph", True, False): 39,
             ("Implicit", False, True): 17,
             ("Explicit", True, False): 5,
             ("Explicit", False, False): 1,
@@ -289,7 +288,7 @@ def test_a_view_of_each_kind_holds_what_its_type_says():
 
 
 def test_name_or_class_gives_a_platform_with_one_exception():
-    """The XSD leaves both optional, so the schema does too. In CWE 5.0 exactly one of
+    """The XSD leaves both optional, so the schema does too. In CWE 5.1 exactly one of
     the two holds on every platform but one Technology in CWE-1259, which gives both."""
     both, neither = [], []
     for weakness in document()["Weaknesses"]:
@@ -304,7 +303,7 @@ def test_name_or_class_gives_a_platform_with_one_exception():
     assert not neither
 
 
-def test_the_known_oddities_of_cwe_5_0():
+def test_the_known_oddities_of_cwe_5_1():
     """One source has the bare number 1300 for an identifier, and one has the word
     Original for an address. A correction upstream fails this test on purpose."""
     sources = document()["External_References"]
@@ -317,16 +316,12 @@ def test_the_known_oddities_of_cwe_5_0():
     assert [
         s["Reference_ID"] for s in sources if "" in s.get("Author", [])
     ] == EMPTY_AUTHOR
-    assert [
-        weakness["ID"]
-        for weakness in document()["Weaknesses"]
-        for mode in weakness.get("Modes_Of_Introduction", [])
-        if mode.get("Note") == ""
-    ] == EMPTY_NOTE
 
 
 def test_the_attack_pattern_links_are_the_ones_capec_names():
-    """CWE 5.0 and CAPEC 3.9 each hold this link from their own side, and they agree."""
+    """CWE 5.1 and CAPEC 3.9 each hold this link from their own side. They agree on
+    every pair but two with CWE-377, a deprecated entry that CAPEC 3.9 still names and
+    CWE 5.1 links to no attack pattern."""
     pairs = ROOT / "tests" / "upstream" / "capec-3.9-weakness-pairs.txt"
     theirs = {
         tuple(line.split())
@@ -338,5 +333,6 @@ def test_the_attack_pattern_links_are_the_ones_capec_names():
         for weakness in document()["Weaknesses"]
         for link in weakness.get("Related_Attack_Patterns", [])
     }
-    assert len(ours) == 1212
-    assert ours == theirs
+    assert len(ours) == 1210
+    assert theirs - ours == {("377", "149"), ("377", "155")}
+    assert ours <= theirs

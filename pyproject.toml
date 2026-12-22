@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 # Named like lmodel/slsa's slsa-linkml, so the PyPI name says what it holds;
 # the import package stays cwe. PyPI publishing is off.
 name = "cwe-linkml"
-description = "Common Weakness Enumeration (CWE) List 5.0 and Schema 8.0 (LinkML)"
+description = "Common Weakness Enumeration (CWE) List 5.1 and Schema 8.0 (LinkML)"
 authors = [
   {name = "Noel McLoughlin", email = "noel.mcloughlin@gmail.com"},
 ]

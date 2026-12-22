@@ -50,7 +50,7 @@ def test_each_copy_is_the_pinned_blob(name):
 
 def test_the_xml_in_the_zip_is_the_pinned_one():
     attributes, data = PINS.read_catalogue(
-        (UPSTREAM / "cwec_v5.0.xml.zip").read_bytes()
+        (UPSTREAM / "cwec_v5.1.xml.zip").read_bytes()
     )
     assert PINS.blob(data) == PINS.PINNED_XML_BLOB
     assert attributes["Version"] == PINS.PINNED_EDITION
@@ -64,7 +64,7 @@ def test_every_module_names_the_pinned_edition():
         assert doc["source"] == PINS.PINNED_SOURCE, name
         assert doc["license"] == "Apache-2.0", name
         assert doc["annotations"]["xsd_version"] == PINS.PINNED_XSD_VERSION, name
-        assert doc["annotations"]["xsd_date"] == PINS.PINNED_DATE, name
+        assert doc["annotations"]["xsd_date"] == PINS.PINNED_XSD_DATE, name
         assert doc["annotations"]["xsd_namespace"] == "http://cwe.mitre.org/cwe-8", name
 
 

@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 SCRIPT = ROOT / "scripts" / "cwec_to_json.py"
 XSD_FILE = ROOT / "upstream" / "cwe_schema_v8.0.xsd"
-CATALOGUE_FILE = ROOT / "upstream" / "cwec_v5.0.xml.zip"
+CATALOGUE_FILE = ROOT / "upstream" / "cwec_v5.1.xml.zip"
 
 
 def _load():

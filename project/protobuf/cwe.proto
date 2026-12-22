@@ -1,7 +1,7 @@
 syntax = "proto3";
 package cwe;
 // metamodel_version: 1.12.0
-// version: 5.0
+// version: 5.1
 // Another name people use for a weakness.
 message CweAlternateTerm {
   // The name.

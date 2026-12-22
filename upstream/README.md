@@ -5,7 +5,7 @@ This folder holds files of the Common Weakness Enumeration (CWE) as The MITRE Co
 | File | What it is | Read from |
 | --- | --- | --- |
 | `cwe_schema_v8.0.xsd` | The CWE Schema, version 8.0, with its licence header | <https://cwe.mitre.org/data/xsd/cwe_schema_v8.0.xsd> |
-| `cwec_v5.0.xml.zip` | The CWE List, version 5.0 of 2026-10-28 | <https://cwe.mitre.org/data/xml/cwec_latest.xml.zip> |
+| `cwec_v5.1.xml.zip` | The CWE List, version 5.1 of 2026-12-16 | <https://cwe.mitre.org/data/xml/cwec_latest.xml.zip> |
 | `TERMS.txt` | The text of the Terms of Use | <https://cwe.mitre.org/about/termsofuse.html> |
 
 Copyright (c) 2006-2026, The MITRE Corporation. CWE, CWSS, CWRAF, and the CWE logo are trademarks of The MITRE Corporation. The Terms of Use authorise these copies on condition that each reproduces that designation and the licence in `TERMS.txt`. [NOTICE](../NOTICE) says more. MITRE has not endorsed this project.

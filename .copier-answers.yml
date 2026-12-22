@@ -10,7 +10,7 @@ gh_action_docs_preview: false
 gh_action_pypi: false
 github_org: lmodel
 license: Apache-2.0
-project_description: Common Weakness Enumeration (CWE) List 5.0 and Schema 8.0 (LinkML)
+project_description: Common Weakness Enumeration (CWE) List 5.1 and Schema 8.0 (LinkML)
 project_name: cwe
 project_slug: cwe
 

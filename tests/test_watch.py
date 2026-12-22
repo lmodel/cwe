@@ -3,8 +3,8 @@
 scripts/check_upstream_release.py reads MITRE's public pages. These tests replace
 its one network call, `_get`, with a table of answers, so they run offline. They
 show what the report says in each case the watch knows: another edition, changed
-bytes under the same edition, a changed XSD, the "latest" link fixed or moved, a
-new schema on the archive page, changed terms, and a check that could not finish.
+bytes under the same edition, a changed XSD, the "latest" link moved, a new
+schema on the archive page, changed terms, and a check that could not finish.
 """
 
 import http.client
@@ -48,9 +48,9 @@ def _not_found(url):
 def _answers(watch):
     """The answers of an unchanged upstream, with the parts a test changes."""
     return {
-        watch.CATALOGUE_URL: (UPSTREAM / "cwec_v5.0.xml.zip").read_bytes(),
+        watch.CATALOGUE_URL: (UPSTREAM / "cwec_v5.1.xml.zip").read_bytes(),
         watch.PINNED_SOURCE: (UPSTREAM / "cwe_schema_v8.0.xsd").read_bytes(),
-        watch.LATEST_XSD_URL: b"the earlier copy",
+        watch.LATEST_XSD_URL: (UPSTREAM / "cwe_schema_v8.0.xsd").read_bytes(),
         watch.ARCHIVE_URL: (
             b'<a href="/data/xsd/cwe_schema_v8.0.xsd">XSD</a>'
             b'<a href="/data/xsd/cwe_schema_v7.4.xsd">XSD</a>'
@@ -69,8 +69,7 @@ def _page_of_the_terms(watch):
 
 
 def _stub(watch, answers):
-    """Make `_get` answer from the table, an exception being raised, and pin the
-    file behind the "latest" link to the table's bytes."""
+    """Make `_get` answer from the table, an exception being raised."""
 
     def get(url):
         answer = answers[url]
@@ -79,7 +78,6 @@ def _stub(watch, answers):
         return answer
 
     watch._get = get
-    watch.PINNED_LATEST_XSD_BLOB = watch.blob(b"the earlier copy")
 
 
 def _run(watch, tmp_path):
@@ -93,9 +91,9 @@ def test_nothing_changed(watch, tmp_path):
     _stub(watch, _answers(watch))
     code, text = _run(watch, tmp_path)
     assert code == 0, text
-    assert "The latest CWE List is the pinned edition, 5.0." in text
+    assert "The latest CWE List is the pinned edition, 5.1." in text
     assert "XSD 8.0 is the pinned file." in text
-    assert "still holds an earlier copy of XSD 8.0, as pinned." in text
+    assert "The 'latest' XSD link holds the pinned XSD 8.0." in text
     assert "lists no schema beyond 8.0 and 7.4." in text
     assert "The Terms of Use are the pinned text." in text
 
@@ -104,24 +102,24 @@ def test_another_edition(watch, tmp_path):
     """A latest catalogue of another version needs attention."""
     answers = _answers(watch)
     answers[watch.CATALOGUE_URL] = _zip(
-        '<Weakness_Catalog Name="CWE" Version="5.1" Date="2027-01-30"/>'
+        '<Weakness_Catalog Name="CWE" Version="5.2" Date="2027-01-30"/>'
     )
     _stub(watch, answers)
     code, text = _run(watch, tmp_path)
     assert code == 1
-    assert "**The latest CWE List is version `5.1` of `2027-01-30`;" in text
+    assert "**The latest CWE List is version `5.2` of `2027-01-30`;" in text
 
 
 def test_other_bytes_under_the_same_edition(watch, tmp_path):
     """The same version and date with other XML needs attention."""
     answers = _answers(watch)
     answers[watch.CATALOGUE_URL] = _zip(
-        '<Weakness_Catalog Name="CWE" Version="5.0" Date="2026-10-28"/>'
+        '<Weakness_Catalog Name="CWE" Version="5.1" Date="2026-12-16"/>'
     )
     _stub(watch, answers)
     code, text = _run(watch, tmp_path)
     assert code == 1
-    assert "**The XML of CWE 5.0 changed under the same version.**" in text
+    assert "**The XML of CWE 5.1 changed under the same version.**" in text
 
 
 def test_a_changed_versioned_schema(watch, tmp_path):
@@ -133,23 +131,13 @@ def test_a_changed_versioned_schema(watch, tmp_path):
     assert f"**{watch.PINNED_SOURCE} changed.**" in text
 
 
-def test_the_latest_link_fixed(watch, tmp_path):
-    """MITRE fixing the mismatch needs a person, who drops the pin and the docs."""
-    answers = _answers(watch)
-    answers[watch.LATEST_XSD_URL] = answers[watch.PINNED_SOURCE]
-    _stub(watch, answers)
-    code, text = _run(watch, tmp_path)
-    assert code == 1
-    assert "now holds the same file as XSD 8.0.**" in text
-
-
 def test_the_latest_link_moved(watch, tmp_path):
     answers = _answers(watch)
     answers[watch.LATEST_XSD_URL] = b"something new"
     _stub(watch, answers)
     code, text = _run(watch, tmp_path)
     assert code == 1
-    assert "changed, and is not XSD 8.0.**" in text
+    assert "is not the pinned XSD 8.0.**" in text
 
 
 def test_a_newer_schema_on_the_archive_page(watch, tmp_path):

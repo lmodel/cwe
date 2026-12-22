@@ -59,7 +59,7 @@ from linkml_runtime.linkml_model.types import Date, String, Uri
 from linkml_runtime.utils.metamodelcore import URI, XSDDate
 
 metamodel_version = "1.12.0"
-version = "5.0"
+version = "5.1"
 
 # Namespaces
 CAPEC = CurieNamespace('capec', 'https://w3id.org/lmodel/capec/')

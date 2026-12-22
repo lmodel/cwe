@@ -14,7 +14,7 @@ A weakness has an `Abstraction` and a `Structure`. `Pillar`, `Class`, `Base` and
 
 These references are typed: `CWE_ID` ranges over the class it names and `External_Reference_ID` over `CweExternalReference`. A generated JSON Schema cannot check that such a value names something that exists, so `tests/cwe_rules.py` does, over a whole catalogue.
 
-The list writes most links in one direction. CWE 5.0 uses `ChildOf`, `CanPrecede` and `Requires` and never their inverses, so a reader who wants `ParentOf` computes it. Most `PeerOf` links, and all `Overlaps` links, also appear from one side only, although the CWE Program calls both natures symmetric.
+The list writes most links in one direction. CWE 5.1 uses `ChildOf`, `CanPrecede` and `Requires` and never their inverses, so a reader who wants `ParentOf` computes it. Most `PeerOf` links, and all `Overlaps` links, also appear from one side only, although the CWE Program calls both natures symmetric.
 
 ## Keys
 
@@ -34,7 +34,7 @@ LinkML validates JSON and YAML, and MITRE publishes XML, so `scripts/cwec_to_jso
 
 ## Which file is the schema
 
-The XML of CWE 5.0 names `cwe_schema_v8.0.xsd` as its schema, and validates against it with no error. That is the file this schema renders. The file behind the `cwe_schema_latest.xsd` link on MITRE's downloads page is an earlier copy of version 8.0, made 32 minutes before it. The catalogue breaks that copy in 69 places, since it lacks the keys `Rationale`, `Alt_URL`, `Alt_URL_Date`, `Media_Type` and `Access_Restrictions` and two values. The upstream watch pins both files, and reports when the second changes.
+The XML of CWE 5.1 names `cwe_schema_v8.0.xsd` as its schema, and validates against it with no error. That is the file this schema renders. The `cwe_schema_latest.xsd` link on MITRE's downloads page leads to the same file, and the upstream watch reports when it does not.
 
 The CWE-CAPEC REST API working group publishes the same content as JSON, with other keys, in an API and in a repository. Its JSON schemas date from 2024 and its keys are not consistent, such as `CweID` beside `CWE_ID`, so this project does not render them.
 
@@ -46,7 +46,7 @@ A key that means different things on different classes, such as `Type` or `Name`
 
 ## What is left out
 
-XSD 8.0 still declares `CategoryType` and a `Categories` element beside `GroupingType` and `Groupings`. CWE 5.0 holds no category, and the CWE Program says `Grouping` replaced `Category`, so the schema has no such class, and `tests/test_coverage.py` names this as its one exclusion.
+XSD 8.0 still declares `CategoryType` and a `Categories` element beside `GroupingType` and `Groupings`. CWE 5.1 holds no category, and the CWE Program says `Grouping` replaced `Category`, so the schema has no such class, and `tests/test_coverage.py` names this as its one exclusion.
 
 The CWE Program keeps a parallel 4.x line under schema 7.x for consumers who have not moved, of which CWE 4.21 is the newest. This schema does not render it.
 

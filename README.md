@@ -5,7 +5,7 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/lmodel/cwe/badge)](https://scorecard.dev/viewer/?uri=github.com/lmodel/cwe)
 [![KTL scorecard](https://img.shields.io/endpoint?url=https://lmodel.github.io/cwe/badge.json)](https://lmodel.github.io/cwe/health/)
 
-Common Weakness Enumeration (CWE) List 5.0 and Schema 8.0 (LinkML)
+Common Weakness Enumeration (CWE) List 5.1 and Schema 8.0 (LinkML)
 
 > **Only want to ask?** Install `ktl-docent` into any agent you use, by a route from [the install page](https://w3id.org/ktl/docs/install/), and ask it about this project. It answers from the bundle and says how far each answer has been checked.
 >
@@ -17,9 +17,9 @@ Common Weakness Enumeration (CWE) List 5.0 and Schema 8.0 (LinkML)
 
 ## What it models
 
-The schema renders the [CWE List](https://cwe.mitre.org/data/index.html), version 5.0 of 28 October 2026, through its XML Schema, version 8.0: weaknesses, the groupings that used to be called categories, views and external references. It keeps the XML Schema's own names and values, so the whole catalogue validates with both unchanged, after `scripts/cwec_to_json.py` has turned its XML into JSON.
+The schema renders the [CWE List](https://cwe.mitre.org/data/index.html), version 5.1 of 16 December 2026, through its XML Schema, version 8.0: weaknesses, the groupings that used to be called categories, views and external references. It keeps the XML Schema's own names and values, so the whole catalogue validates with both unchanged, after `scripts/cwec_to_json.py` has turned its XML into JSON.
 
-`upstream/` holds both files, pinned by hash, and `tests/test_coverage.py` holds the schema to the XML Schema in both directions. All 984 weaknesses, 431 groupings, 62 views and 1081 external references validate with no departure. A weekly workflow opens an issue when a new edition appears, a pinned file changes, or the Terms of Use change. [docs/index.md](docs/index.md) says how to validate a catalogue, and [docs/about.md](docs/about.md) what the conversion does and which of MITRE's two schema files this is.
+`upstream/` holds both files, pinned by hash, and `tests/test_coverage.py` holds the schema to the XML Schema in both directions. All 985 weaknesses, 431 groupings, 63 views and 1083 external references validate with no departure. A weekly workflow opens an issue when a new edition appears, a pinned file changes, or the Terms of Use change. [docs/index.md](docs/index.md) says how to validate a catalogue, and [docs/about.md](docs/about.md) what the conversion does and which schema file this is.
 
 ## Mappings
 
@@ -28,7 +28,7 @@ The schema is the one home for mappings. The hand-kept SSSOM file that sat under
 * **[SEPSES](https://www.sepses.org/vocab/ref/cwe/) CWE ontology**: `close_mappings` on the classes and `exact_mappings` on the keys its conversion reads from the same XML. `tests/test_mappings.py` checks each against the term list from its pinned file.
 * **[SKOS](https://www.w3.org/TR/skos-reference/), [schema.org](https://schema.org/) and [Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/)**: `close_mappings` for a weakness as a concept and a defined term, the catalogue as a scheme, a grouping as a collection and the fields of a citation, and `related_mappings` for a view as a scheme. `tests/test_mappings.py` checks each against the term list from their pinned files.
 * **[lmodel/cve](https://github.com/lmodel/cve), [lmodel/kev-catalog](https://github.com/lmodel/kev-catalog) and [lmodel/nist-nvd](https://github.com/lmodel/nist-nvd)**: `related_mappings` to the fields that name a weakness in a vulnerability record. `tests/test_mappings.py` checks each against its released copy.
-* **[lmodel/capec](https://github.com/lmodel/capec)**: `related_mappings` from the link to an attack pattern and its number, and `close_mappings` on an external reference. `tests/test_schema_rules.py` checks them against capec's copy, and `tests/test_catalogue.py` holds the 1212 pairs both catalogues name.
+* **[lmodel/capec](https://github.com/lmodel/capec)**: `related_mappings` from the link to an attack pattern and its number, and `close_mappings` on an external reference. `tests/test_schema_rules.py` checks them against capec's copy, and `tests/test_catalogue.py` holds the 1210 pairs both catalogues name.
 * **[SPDX](https://spdx.github.io/spdx-spec/v3.0.1/) 3.0.1 Core**: `related_mappings` on a weakness to `ExternalRefType/cwe`. `tests/test_mappings.py` checks it against lmodel/spdx's released copy.
 * **[Wikidata](https://www.wikidata.org/wiki/Q2682392)**: `close_mappings` on the ID to the property P3624, and `related_mappings` on the catalogue to Q2682392. The term list names the two by hand, as read on 4 November 2026.
 

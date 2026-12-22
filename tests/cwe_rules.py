@@ -4,7 +4,7 @@ JSON Schema sees one value at a time, so it cannot tell whether an identifier na
 an entry that exists, or of the right kind, or whether two entries share a number.
 The XSD states the uniqueness in its xs:unique constraints and says what each
 reference points at in its documentation. tests/test_catalogue.py runs these rules
-over CWE 5.0, and tests/test_data.py holds them to the counter-examples under
+over CWE 5.1, and tests/test_data.py holds them to the counter-examples under
 tests/data/problem/invalid/.
 
 A consumer that wants the upstream's whole rule set runs ``rule_errors`` beside the

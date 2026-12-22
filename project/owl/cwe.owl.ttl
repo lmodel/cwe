@@ -20,13 +20,13 @@ xsd:string a rdfs:Datatype ;
 <https://w3id.org/lmodel/cwe.owl.ttl> dcterms:license "Apache-2.0" ;
 	dcterms:source <https://cwe.mitre.org/data/xsd/cwe_schema_v8.0.xsd> ;
 	dcterms:title "Common Weakness Enumeration (CWE) List and Schema" ;
-	pav:version "5.0" ;
+	pav:version "5.1" ;
 	schema1:keywords "CWE" , "hardware weakness" , "root cause mapping" , "secure coding" , "software weakness" , "weakness" ;
 	a owl:Ontology ;
 	rdfs:label "cwe" ;
 	rdfs:seeAlso <https://cwe.mitre.org/> , <https://lmodel.github.io/cwe> ;
 	skos:definition "A LinkML model of the Common Weakness Enumeration, the catalogue of software and hardware weakness types that The MITRE Corporation publishes for the CWE Program. It renders the catalogue's XML Schema with its own element names and values, so the whole catalogue validates with both unchanged." ;
-	skos:note "The file behind the cwe_schema_latest.xsd link is an earlier copy of 8.0, which the catalogue breaks in 69 places. The source above is the file the catalogue itself names, and it validates with no error." , "The version is the edition of the CWE List that the schema renders, which is the first edition under XML Schema 8.0. upstream/ holds both files unchanged, tests/test_coverage.py holds the schema to the XSD, and scripts/check_upstream_release.py reports when either moves." ;
+	skos:note "The source above is the file the catalogue itself names, and the catalogue validates against it with no error." , "The version is the edition of the CWE List that the schema renders, which is written in XML Schema 8.0. upstream/ holds both files unchanged, tests/test_coverage.py holds the schema to the XSD, and scripts/check_upstream_release.py reports when either moves." ;
 	cwe:xsd_date "2026-10-28" ;
 	cwe:xsd_namespace "http://cwe.mitre.org/cwe-8" ;
 	cwe:xsd_version "8.0" .
@@ -1397,7 +1397,7 @@ cwe:CweReason a owl:Class ;
 	owl:unionOf _:c14n962 ;
 	skos:definition "A short label for why an entry may not suit vulnerability mapping." ;
 	skos:inScheme cwe:cwe_core ;
-	skos:note "Category stays beside Grouping because XSD 8.0 lists both. The data of CWE 5.0 uses only Grouping." ;
+	skos:note "Category stays beside Grouping because XSD 8.0 lists both. The data of CWE 5.1 uses only Grouping." ;
 	linkml:permissible_values cwe:CweReason\#Abstraction , cwe:CweReason\#Acceptable-Use , cwe:CweReason\#CWE\%20Overlap , cwe:CweReason\#Category , cwe:CweReason\#Deprecated , cwe:CweReason\#Frequent\%20Misinterpretation , cwe:CweReason\#Frequent\%20Misuse , cwe:CweReason\#Frequently-Resultant , cwe:CweReason\#Grouping , cwe:CweReason\#Multiple\%20Use , cwe:CweReason\#Other , cwe:CweReason\#Potential\%20Deprecation , cwe:CweReason\#Potential\%20Major\%20Changes , cwe:CweReason\#View ;
 	cwe:xsd_type "ReasonEnumeration" .
 cwe:CweReference a owl:Class ;
@@ -1498,7 +1498,7 @@ cwe:CweRelatedAttackPattern a owl:Class ;
 	rdfs:subClassOf _:c14n223 , _:c14n474 , _:c14n805 ;
 	skos:definition "A pointer from a weakness to an attack pattern in the CAPEC list." ;
 	skos:inScheme cwe:cwe_entries ;
-	skos:note "CAPEC holds the same link from its own side. CWE 5.0 and CAPEC 3.9 each name the same 1212 pairs, which tests/test_catalogue.py holds, so the two classes are the two ends of one link and the mapping is related." ;
+	skos:note "CAPEC holds the same link from its own side, so the two classes are the two ends of one link and the mapping is related. CAPEC 3.9 names the 1210 pairs that CWE 5.1 names, and two more with CWE-377, a deprecated entry that CWE 5.1 links to no attack pattern. tests/test_catalogue.py holds all of them." ;
 	skos:relatedMatch <https://w3id.org/lmodel/capec/CapecRelatedWeakness> ;
 	cwe:xsd_type "RelatedAttackPatternsType/Related_Attack_Pattern" .
 cwe:CweRelatedNature\#CanAlsoBe a owl:Class ;
@@ -2376,7 +2376,7 @@ cwe:Reference a owl:DatatypeProperty ;
 	rdfs:label "Reference" ;
 	skos:definition "The identifier of the case, such as a CVE identifier." ;
 	skos:inScheme cwe:cwe_entries ;
-	skos:note "In CWE 5.0 it holds a CVE identifier in 3173 of 3183 cases and an external reference such as [REF-1100] in the rest, so lmodel/cve's cveId is only related." ;
+	skos:note "In CWE 5.1 it holds a CVE identifier in 3186 of 3196 cases and an external reference such as [REF-1100] in the rest, so lmodel/cve's cveId is only related." ;
 	skos:relatedMatch <https://w3id.org/lmodel/cve/cveId> .
 cwe:Reference_ID a owl:DatatypeProperty ;
 	rdfs:label "Reference_ID" ;
@@ -2508,7 +2508,7 @@ cwe:URL a owl:DatatypeProperty ;
 	skos:definition "An address where the source can be read." ;
 	skos:exactMatch <http://w3id.org/sepses/vocab/ref/cwe#referenceUrl> ;
 	skos:inScheme cwe:cwe_core ;
-	skos:note "One entry of CWE 5.0, REF-1068, holds the word Original here, which the XSD's anyURI admits." .
+	skos:note "One entry of CWE 5.1, REF-1068, holds the word Original here, which the XSD's anyURI admits." .
 cwe:URL_Date a owl:DatatypeProperty ;
 	rdfs:label "URL_Date" ;
 	skos:definition "The date on which the address was last seen to work." ;

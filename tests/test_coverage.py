@@ -20,7 +20,7 @@ ROOT = Path(__file__).parent.parent
 SCHEMA = ROOT / "src" / "cwe" / "schema" / "cwe.yaml"
 
 # The XSD's Categories element and CategoryType, which schema 8.0 keeps beside
-# Groupings and GroupingType. CWE 5.0 holds no category, and the CWE Program's news
+# Groupings and GroupingType. CWE 5.1 holds no category, and the CWE Program's news
 # article of 2026-10-28 says Grouping replaced Category.
 EXCLUDED_KEYS = {("Weakness_Catalog", "Categories")}
 EXCLUDED_SHAPES = {"CategoryType"}

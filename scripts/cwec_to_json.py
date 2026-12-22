@@ -32,10 +32,10 @@ which elements repeat from the XSD. The rules are:
 - Every value stays a string, as the XML has it, the identifiers among them.
 
 An element or attribute the XSD does not declare stops the conversion, so a catalogue
-that leaves its schema is noticed. CWE 5.0 validates against XSD 8.0 with no departure.
+that leaves its schema is noticed. CWE 5.1 validates against XSD 8.0 with no departure.
 Usage::
 
-    uv run scripts/cwec_to_json.py upstream/cwec_v5.0.xml.zip -o tmp/cwec_v5.0.json
+    uv run scripts/cwec_to_json.py upstream/cwec_v5.1.xml.zip -o tmp/cwec_v5.1.json
 
 The input is the XML file or the ZIP MITRE publishes it in. Without ``-o`` the JSON
 goes to standard output. The script reads only the two files it is given.
@@ -62,7 +62,7 @@ XHTML = "{http://www.w3.org/1999/xhtml}"
 # attribute on the root names where the XSD lives, so neither becomes a key.
 XSI = "{http://www.w3.org/2001/XMLSchema-instance}"
 
-# The most XML the script will take out of a ZIP. CWE 5.0's is about 19 MB.
+# The most XML the script will take out of a ZIP. CWE 5.1's is about 19 MB.
 MAX_XML_BYTES = 200_000_000
 
 # The key the REST API gives text beside attributes, and the key it gives the
