@@ -19,8 +19,7 @@ It prints a Markdown report, and exits 1 when:
 
 - the latest catalogue is another version or date, or holds other bytes;
 - the versioned XSD changed or is gone;
-- the file behind the "latest" XSD link changed, which includes MITRE fixing the
-  known mismatch below, since the pin and the docs then move;
+- the file behind the "latest" XSD link is not the pinned XSD;
 - the archive page lists a schema version newer than the pinned one;
 - the Terms of Use changed;
 - a check could not finish, such as a refused or failed request, or an answer
@@ -62,12 +61,13 @@ HOSTS = frozenset({"cwe.mitre.org"})
 MAX_BYTES = 20_000_000
 MAX_XML_BYTES = 200_000_000
 
-# The edition the schema renders, its date, its XSD and the XSD's canonical address.
-# tests/test_upstream.py holds the schema headers and these pins equal. Move them
-# together, with upstream/ and the headers, for another edition.
-PINNED_EDITION = "5.0"
-PINNED_DATE = "2026-10-28"
+# The edition the schema renders, its date, its XSD, the XSD's date and the XSD's
+# canonical address. tests/test_upstream.py holds the schema headers and these pins
+# equal. Move them together, with upstream/ and the headers, for another edition.
+PINNED_EDITION = "5.1"
+PINNED_DATE = "2026-12-16"
 PINNED_XSD_VERSION = "8.0"
+PINNED_XSD_DATE = "2026-10-28"
 PINNED_SOURCE = f"{SITE}/data/xsd/cwe_schema_v8.0.xsd"
 CATALOGUE_URL = f"{SITE}/data/xml/cwec_latest.xml.zip"
 LATEST_XSD_URL = f"{SITE}/data/xsd/cwe_schema_latest.xsd"
@@ -77,20 +77,14 @@ TERMS_URL = f"{SITE}/about/termsofuse.html"
 # Each file upstream/ holds, with its git object hash. tests/test_upstream.py holds
 # upstream/ to this list.
 PINNED_BLOBS = {
-    "README.md": "f987bbcf002d75806fa4e75e73f950aee9a7e3a3",
+    "README.md": "9e9e2c8be76560d2d0c515f3db79f028f7b72596",
     "TERMS.txt": "077b38db3dafe40497fb1d2e71b3e1ed2db0749b",
     "cwe_schema_v8.0.xsd": "fd9a9778c3df5804d24fec960682561062a20ce2",
-    "cwec_v5.0.xml.zip": "951bcc7e96e244937590231080c5717f38e1ff1c",
+    "cwec_v5.1.xml.zip": "1f162162b71e5d41ab7f4911ee37a3a2def71b91",
 }
 # The XML inside the catalogue's ZIP, by its git object hash. A ZIP can be packed
 # again without any change to what it holds.
-PINNED_XML_BLOB = "6533b3adc1f76079c5de4c0f5ebaf817e0812caf"
-
-# The file behind the "latest" XSD link as it stood on 2026-11-04. It is not the
-# versioned file: it is an earlier copy, last modified on 2026-10-27 at 19:46 UTC, 32
-# minutes before the versioned one, and the catalogue breaks it in 69 places, while
-# the catalogue validates against the versioned file with no error. See docs/about.md.
-PINNED_LATEST_XSD_BLOB = "13c943498133d5eb7e0defd6931b0158e5009512"
+PINNED_XML_BLOB = "c75962abac01b2d3b0ff001ac8075013d4f0fe82"
 
 # The newest schema version of each line on the archive page, read on 2026-11-04.
 # Schema 7.x carries the parallel 4.x editions for existing consumers.
@@ -181,10 +175,10 @@ def check_catalogue() -> tuple[list[str], bool]:
 
 
 def check_schemas() -> tuple[list[str], bool]:
-    """Report whether the versioned XSD and the "latest" link hold the pinned files."""
+    """Report whether the versioned XSD and the "latest" link hold the pinned XSD."""
     report, attention = [], False
-    versioned = blob(_get(PINNED_SOURCE))
-    if versioned != PINNED_BLOBS["cwe_schema_v8.0.xsd"]:
+    pinned = PINNED_BLOBS["cwe_schema_v8.0.xsd"]
+    if blob(_get(PINNED_SOURCE)) != pinned:
         attention = True
         report.append(
             f"- **{PINNED_SOURCE} changed.** Read what changed, then move "
@@ -192,24 +186,15 @@ def check_schemas() -> tuple[list[str], bool]:
         )
     else:
         report.append(f"- XSD {PINNED_XSD_VERSION} is the pinned file.")
-    latest = blob(_get(LATEST_XSD_URL))
-    if latest == versioned:
+    if blob(_get(LATEST_XSD_URL)) != pinned:
         attention = True
         report.append(
-            f"- **{LATEST_XSD_URL} now holds the same file as XSD "
-            f"{PINNED_XSD_VERSION}.** MITRE has fixed the mismatch: drop the pin "
-            "and the sentence on it in docs/about.md."
-        )
-    elif latest != PINNED_LATEST_XSD_BLOB:
-        attention = True
-        report.append(
-            f"- **{LATEST_XSD_URL} changed, and is not XSD {PINNED_XSD_VERSION}.** "
+            f"- **{LATEST_XSD_URL} is not the pinned XSD {PINNED_XSD_VERSION}.** "
             "It may be a newer schema, or another copy of this one."
         )
     else:
         report.append(
-            f"- The 'latest' XSD link still holds an earlier copy of XSD "
-            f"{PINNED_XSD_VERSION}, as pinned."
+            f"- The 'latest' XSD link holds the pinned XSD {PINNED_XSD_VERSION}."
         )
     return report, attention
 
@@ -287,7 +272,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     lines = [
         f"- Pinned edition: the CWE List {PINNED_EDITION} of {PINNED_DATE}, with "
-        f"XSD {PINNED_XSD_VERSION}, {PINNED_SOURCE}."
+        f"XSD {PINNED_XSD_VERSION} of {PINNED_XSD_DATE}, {PINNED_SOURCE}."
     ]
     attention = False
     for label, check in CHECKS:

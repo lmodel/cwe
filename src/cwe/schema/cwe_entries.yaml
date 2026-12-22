@@ -6,7 +6,7 @@ description: >-
   The three kinds of entry in the CWE List, weaknesses, groupings and views, with
   everything they hold: how a weakness is introduced, detected, mitigated and related
   to others, and how entries group each other.
-version: "5.0"
+version: "5.1"
 source: https://cwe.mitre.org/data/xsd/cwe_schema_v8.0.xsd
 license: Apache-2.0
 see_also:
@@ -19,7 +19,7 @@ annotations:
 notes:
   - >-
     XSD 8.0 still declares CategoryType and a Categories element beside GroupingType
-    and Groupings, but CWE 5.0 holds no category and the CWE Program says Grouping
+    and Groupings, but CWE 5.1 holds no category and the CWE Program says Grouping
     replaced Category. So this schema models the grouping alone, and
     tests/test_coverage.py names Category as the one exclusion.
 
@@ -768,7 +768,7 @@ classes:
         required: true
         comments:
           - >-
-            In CWE 5.0 it holds a CVE identifier in 3173 of 3183 cases and an external
+            In CWE 5.1 it holds a CVE identifier in 3186 of 3196 cases and an external
             reference such as [REF-1100] in the rest, so lmodel/cve's cveId is only related.
         related_mappings:
           - cve:cveId
@@ -789,9 +789,10 @@ classes:
     description: A pointer from a weakness to an attack pattern in the CAPEC list.
     comments:
       - >-
-        CAPEC holds the same link from its own side. CWE 5.0 and CAPEC 3.9 each name the
-        same 1212 pairs, which tests/test_catalogue.py holds, so the two classes are the
-        two ends of one link and the mapping is related.
+        CAPEC holds the same link from its own side, so the two classes are the two ends
+        of one link and the mapping is related. CAPEC 3.9 names the 1210 pairs that
+        CWE 5.1 names, and two more with CWE-377, a deprecated entry that CWE 5.1 links
+        to no attack pattern. tests/test_catalogue.py holds all of them.
     annotations:
       xsd_type: RelatedAttackPatternsType/Related_Attack_Pattern
     related_mappings:

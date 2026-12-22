@@ -7,7 +7,7 @@ description: >-
   hardware weakness types that The MITRE Corporation publishes for the CWE Program. It
   renders the catalogue's XML Schema with its own element names and values, so the whole
   catalogue validates with both unchanged.
-version: "5.0"
+version: "5.1"
 source: https://cwe.mitre.org/data/xsd/cwe_schema_v8.0.xsd
 license: Apache-2.0
 keywords:
@@ -26,14 +26,13 @@ annotations:
   xsd_date: "2026-10-28"
 comments:
   - >-
-    The version is the edition of the CWE List that the schema renders, which is the first
-    edition under XML Schema 8.0. upstream/ holds both files unchanged,
+    The version is the edition of the CWE List that the schema renders, which is written
+    in XML Schema 8.0. upstream/ holds both files unchanged,
     tests/test_coverage.py holds the schema to the XSD, and
     scripts/check_upstream_release.py reports when either moves.
   - >-
-    The file behind the cwe_schema_latest.xsd link is an earlier copy of 8.0, which the
-    catalogue breaks in 69 places. The source above is the file the catalogue itself names,
-    and it validates with no error.
+    The source above is the file the catalogue itself names, and the catalogue validates
+    against it with no error.
 prefixes:
   cwe: https://w3id.org/lmodel/cwe/
   linkml: https://w3id.org/linkml/

@@ -4,7 +4,7 @@
 
 ## What this project is
 
-A LinkML schema of the Common Weakness Enumeration (CWE) List 5.0 and its XML Schema (XSD) 8.0. The whole catalogue, turned into JSON by `scripts/cwec_to_json.py`, validates against it with its keys and values unchanged. [NOTICE](NOTICE) says whose work each part is.
+A LinkML schema of the Common Weakness Enumeration (CWE) List 5.1 and its XML Schema (XSD) 8.0. The whole catalogue, turned into JSON by `scripts/cwec_to_json.py`, validates against it with its keys and values unchanged. [NOTICE](NOTICE) says whose work each part is.
 
 | Path | Holds |
 | --- | --- |

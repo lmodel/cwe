@@ -10,7 +10,7 @@ The Common Weakness Enumeration
 -------------------------------
 
 src/cwe/schema/, src/cwe/datamodel/ and project/ model the CWE List, version
-5.0 of 2026-10-28, and the CWE Schema, version 8.0, which The MITRE Corporation
+5.1 of 2026-12-16, and the CWE Schema, version 8.0, which The MITRE Corporation
 publishes at https://cwe.mitre.org/. They are this project's rendering, written
 in its own words. They are not the CWE Program's or MITRE's. CWE is a trademark
 of The MITRE Corporation.

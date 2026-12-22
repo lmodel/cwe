@@ -35,7 +35,7 @@ def small():
 
 def test_the_whole_catalogue_loads_into_the_pydantic_models():
     model = cwe_pydantic.CweWeaknessCatalog(**conversion.catalogue())
-    assert len(model.Weaknesses) == 984
+    assert len(model.Weaknesses) == 985
     weakness = next(w for w in model.Weaknesses if w.ID == "79")
     assert weakness.Abstraction == "Base"
 
@@ -45,8 +45,8 @@ def test_the_whole_catalogue_loads_into_the_dataclasses():
         json.dumps(conversion.catalogue()),
         target_class=dataclasses_module.CweWeaknessCatalog,
     )
-    assert len(catalogue.Weaknesses) == 984
-    assert len(catalogue.External_References) == 1081
+    assert len(catalogue.Weaknesses) == 985
+    assert len(catalogue.External_References) == 1083
 
 
 def test_a_value_with_punctuation_survives_the_python_enums():

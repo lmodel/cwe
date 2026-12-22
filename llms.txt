@@ -1,6 +1,6 @@
 # cwe
 
-> Common Weakness Enumeration (CWE) List 5.0 and Schema 8.0 (LinkML)
+> Common Weakness Enumeration (CWE) List 5.1 and Schema 8.0 (LinkML)
 
 ## Agent context
 

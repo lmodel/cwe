@@ -30,7 +30,7 @@ from pydantic import (
 
 
 metamodel_version = "1.12.0"
-version = "5.0"
+version = "5.1"
 
 
 class ConfiguredBaseModel(BaseModel):
@@ -71,14 +71,12 @@ linkml_meta = LinkMLMeta({'annotations': {'xsd_date': {'tag': 'xsd_date', 'value
                                        'value': 'http://cwe.mitre.org/cwe-8'},
                      'xsd_version': {'tag': 'xsd_version', 'value': '8.0'}},
      'comments': ['The version is the edition of the CWE List that the schema '
-                  'renders, which is the first edition under XML Schema 8.0. '
-                  'upstream/ holds both files unchanged, tests/test_coverage.py '
-                  'holds the schema to the XSD, and '
-                  'scripts/check_upstream_release.py reports when either moves.',
-                  'The file behind the cwe_schema_latest.xsd link is an earlier '
-                  'copy of 8.0, which the catalogue breaks in 69 places. The '
-                  'source above is the file the catalogue itself names, and it '
-                  'validates with no error.'],
+                  'renders, which is written in XML Schema 8.0. upstream/ holds '
+                  'both files unchanged, tests/test_coverage.py holds the schema '
+                  'to the XSD, and scripts/check_upstream_release.py reports when '
+                  'either moves.',
+                  'The source above is the file the catalogue itself names, and '
+                  'the catalogue validates against it with no error.'],
      'default_prefix': 'cwe',
      'default_range': 'string',
      'description': 'A LinkML model of the Common Weakness Enumeration, the '
@@ -1108,7 +1106,7 @@ class CweExternalReference(ConfiguredBaseModel):
          'domain_of': ['CweExternalReference'],
          'exact_mappings': ['sepses_cwe:referencePublisher']} })
     URL: Optional[str] = Field(default=None, description="""An address where the source can be read.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['schema:url'],
-         'comments': ['One entry of CWE 5.0, REF-1068, holds the word Original here, '
+         'comments': ['One entry of CWE 5.1, REF-1068, holds the word Original here, '
                       "which the XSD's anyURI admits."],
          'domain_of': ['CweExternalReference'],
          'exact_mappings': ['sepses_cwe:referenceUrl']} })
@@ -1971,7 +1969,7 @@ class CweObservedExample(ConfiguredBaseModel):
                                       'value': 'ObservedExampleType/Observed_Example'}},
          'from_schema': 'https://w3id.org/lmodel/cwe/cwe_entries'})
 
-    Reference: str = Field(default=..., description="""The identifier of the case, such as a CVE identifier.""", json_schema_extra = { "linkml_meta": {'comments': ['In CWE 5.0 it holds a CVE identifier in 3173 of 3183 cases and '
+    Reference: str = Field(default=..., description="""The identifier of the case, such as a CVE identifier.""", json_schema_extra = { "linkml_meta": {'comments': ['In CWE 5.1 it holds a CVE identifier in 3186 of 3196 cases and '
                       'an external reference such as [REF-1100] in the rest, so '
                       "lmodel/cve's cveId is only related."],
          'domain_of': ['CweObservedExample'],
@@ -1993,10 +1991,11 @@ class CweRelatedAttackPattern(ConfiguredBaseModel):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'annotations': {'xsd_type': {'tag': 'xsd_type',
                                       'value': 'RelatedAttackPatternsType/Related_Attack_Pattern'}},
-         'comments': ['CAPEC holds the same link from its own side. CWE 5.0 and CAPEC '
-                      '3.9 each name the same 1212 pairs, which '
-                      'tests/test_catalogue.py holds, so the two classes are the two '
-                      'ends of one link and the mapping is related.'],
+         'comments': ['CAPEC holds the same link from its own side, so the two classes '
+                      'are the two ends of one link and the mapping is related. CAPEC '
+                      '3.9 names the 1210 pairs that CWE 5.1 names, and two more with '
+                      'CWE-377, a deprecated entry that CWE 5.1 links to no attack '
+                      'pattern. tests/test_catalogue.py holds all of them.'],
          'from_schema': 'https://w3id.org/lmodel/cwe/cwe_entries',
          'related_mappings': ['capec:CapecRelatedWeakness']})
 

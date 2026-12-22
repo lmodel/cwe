@@ -6,7 +6,7 @@ description: >-
   The value lists of the CWE Schema, with the parts that the catalogue's weaknesses,
   groupings and views share: external references, notes, dimensions, custom phases,
   taxonomy mappings and the content history.
-version: "5.0"
+version: "5.1"
 source: https://cwe.mitre.org/data/xsd/cwe_schema_v8.0.xsd
 license: Apache-2.0
 see_also:
@@ -68,7 +68,7 @@ types:
     description: The identifier of an external reference in the catalogue, such as REF-1.
     comments:
       - >-
-        The XSD types it as a string with no pattern. CWE 5.0 writes REF and a number on all
+        The XSD types it as a string with no pattern. CWE 5.1 writes REF and a number on all
         but one, whose identifier is the bare number 1300.
     annotations:
       xsd_type: xs:string
@@ -556,7 +556,7 @@ enums:
     description: A short label for why an entry may not suit vulnerability mapping.
     comments:
       - >-
-        Category stays beside Grouping because XSD 8.0 lists both. The data of CWE 5.0
+        Category stays beside Grouping because XSD 8.0 lists both. The data of CWE 5.1
         uses only Grouping.
     annotations:
       xsd_type: ReasonEnumeration
@@ -1027,7 +1027,7 @@ classes:
         description: An address where the source can be read.
         range: uri
         comments:
-          - One entry of CWE 5.0, REF-1068, holds the word Original here, which the XSD's anyURI admits.
+          - One entry of CWE 5.1, REF-1068, holds the word Original here, which the XSD's anyURI admits.
         exact_mappings:
           - sepses_cwe:referenceUrl
         close_mappings:
