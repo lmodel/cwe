@@ -37,6 +37,10 @@ exclude = [
   # and a concept copy unchanged. Its host's TLS certificate expired in
   # November 2026. Drop this once the host renews it.
   '^https://joannacss\.com/',
+  # www.sepses.org, home of the SEPSES CWE ontology the README credits,
+  # times out for CI runners here and on capec while it answers elsewhere
+  # in under a second. Drop this if CI reaches it reliably again.
+  '^https://www\.sepses\.org/',
 ]
 
 # knowledge_bundle is a symlink to .lokf/knowledge (the Obsidian vault entry
