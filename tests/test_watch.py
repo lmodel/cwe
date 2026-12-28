@@ -190,7 +190,7 @@ def test_the_terms_page_of_another_shape_could_not_finish(watch, tmp_path):
     ("failure", "shown"),
     [
         (_not_found("https://cwe.mitre.org/x"), "`HTTP Error 404: Not Found`"),
-        (urllib.error.URLError("refused"), "`<urlopen error refused>`"),
+        (urllib.error.URLError(OSError("refused")), "`<urlopen error refused>`"),
         (TimeoutError("timed out"), "`timed out`"),
         (http.client.IncompleteRead(b"x"), "`IncompleteRead(1 bytes read)`"),
         (ValueError("too large"), "`too large`"),
@@ -203,7 +203,7 @@ def test_a_check_that_could_not_finish(watch, tmp_path, failure, shown):
     answers[watch.CATALOGUE_URL] = failure
     _stub(watch, answers)
     code, text = _run(watch, tmp_path)
-    assert code == 1
+    assert code == (2 if watch._unanswered(failure) else 1)
     assert f"**The catalogue check could not finish: {shown}" in text
     assert "The Terms of Use are the pinned text." in text
 
@@ -316,3 +316,24 @@ def test_the_terms_text_is_what_upstream_holds(watch):
     assert watch.terms_text(_page_of_the_terms(watch)) == (
         UPSTREAM / "TERMS.txt"
     ).read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    ("err", "unanswered"),
+    [
+        (urllib.error.HTTPError("https://x.example", 403, "no", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 429, "wait", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 503, "busy", None, None), True),
+        (urllib.error.URLError(ConnectionRefusedError()), True),
+        (TimeoutError(), True),
+        (http.client.IncompleteRead(b""), True),
+        (urllib.error.HTTPError("https://x.example", 404, "gone", None, None), False),
+        (urllib.error.HTTPError("https://x.example", 302, "moved", None, None), False),
+        (urllib.error.URLError("refused a redirect"), False),
+        (ValueError("another shape"), False),
+        (FileNotFoundError("a pinned copy"), False),
+    ],
+)
+def test_which_failures_mean_no_answer(watch, err, unanswered):
+    """Only a source that refuses, is busy or breaks off did not answer."""
+    assert watch._unanswered(err) is unanswered
